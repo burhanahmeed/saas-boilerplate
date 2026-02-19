@@ -3,8 +3,8 @@
   "display": "Node",
   "extends": "./base.json",
   "compilerOptions": {
-    "target": "es2020",
-    "lib": ["es2020"],
+    "target": "ES2022",
+    "lib": ["ES2022"],
     "module": "commonjs",
     "skipLibCheck": true,
     "esModuleInterop": true,
@@ -12,9 +12,10 @@
     "strict": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "isolatedModules": true,
-    "noEmit": true
+    "noEmit": true,
+    "jsx": "react"
   },
   "exclude": ["node_modules"]
 }
