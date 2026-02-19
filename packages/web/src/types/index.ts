@@ -7,11 +7,6 @@ export interface User {
   createdAt: string;
 }
 
-export interface Tokens {
-  accessToken: string;
-  refreshToken: string;
-}
-
 export type TeamRole = 'owner' | 'admin' | 'member';
 
 export interface Team {
@@ -38,11 +33,4 @@ export interface TeamMember {
     email: string;
     image?: string;
   };
-}
-
-export interface AuthState {
-  user: User | null;
-  token: string | null;
-  refreshToken: string | null;
-  isAuthenticated: boolean;
 }

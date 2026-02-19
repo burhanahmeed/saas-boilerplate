@@ -1,41 +1,7 @@
 import api from './axios';
-import type { User, Team, TeamMember, Tokens } from '@/types';
+import type { User, Team, TeamMember } from '@/types';
 
-// Auth API
-export const authApi = {
-  register: async (email: string, password: string, name?: string) => {
-    const response = await api.post<{ user: User; tokens: Tokens }>('/auth/register', {
-      email,
-      password,
-      name,
-    });
-    return response.data;
-  },
-
-  login: async (email: string, password: string) => {
-    const response = await api.post<{ user: User; tokens: Tokens }>('/auth/login', {
-      email,
-      password,
-    });
-    return response.data;
-  },
-
-  logout: async () => {
-    await api.post('/auth/logout');
-  },
-
-  verify: async () => {
-    const response = await api.get<{ user: User }>('/auth/verify');
-    return response.data.user;
-  },
-
-  refresh: async (refreshToken: string) => {
-    const response = await api.post<{ tokens: Tokens }>('/auth/refresh', {
-      refreshToken,
-    });
-    return response.data.tokens;
-  },
-};
+// Note: Auth is handled by BetterAuth with Google OAuth
 
 // User API
 export const userApi = {
@@ -44,7 +10,7 @@ export const userApi = {
     return response.data.user;
   },
 
-  updateMe: async (data: { name?: string }) => {
+  updateMe: async (data: { name?: string; image?: string }) => {
     const response = await api.patch<{ user: User }>('/users/me', data);
     return response.data.user;
   },
@@ -82,7 +48,7 @@ export const teamApi = {
   },
 
   switch: async (teamId: string) => {
-    const response = await api.post<{ tokens: Tokens; currentTeam: { id: string; role: string } }>(
+    const response = await api.post<{ tokens: { accessToken: string }; currentTeam: { id: string; role: string } }>(
       '/teams/switch',
       { teamId }
     );

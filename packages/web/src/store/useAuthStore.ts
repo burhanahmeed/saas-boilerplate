@@ -1,49 +1,40 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { User, Tokens } from '@/types';
+import type { User } from '@/types';
 
 interface AuthState {
   user: User | null;
-  token: string | null;
-  refreshToken: string | null;
+  accessToken: string | null;
   isAuthenticated: boolean;
-  setAuth: (user: User, tokens: Tokens) => void;
-  refreshTokenStore: (accessToken: string, refreshToken: string) => void;
+  setUser: (user: User | null) => void;
+  setAccessToken: (token: string | null) => void;
   clearAuth: () => void;
-  setUser: (user: User) => void;
 }
 
 export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
       user: null,
-      token: null,
-      refreshToken: null,
+      accessToken: null,
       isAuthenticated: false,
-      setAuth: (user, tokens) =>
+      setUser: (user) =>
         set({
           user,
-          token: tokens.accessToken,
-          refreshToken: tokens.refreshToken,
-          isAuthenticated: true,
+          isAuthenticated: !!user,
         }),
-      refreshTokenStore: (accessToken, refreshToken) =>
-        set({ token: accessToken, refreshToken }),
+      setAccessToken: (token) => set({ accessToken: token }),
       clearAuth: () =>
         set({
           user: null,
-          token: null,
-          refreshToken: null,
+          accessToken: null,
           isAuthenticated: false,
         }),
-      setUser: (user) => set({ user }),
     }),
     {
       name: 'auth-storage',
       partialize: (state) => ({
         user: state.user,
-        token: state.token,
-        refreshToken: state.refreshToken,
+        accessToken: state.accessToken,
         isAuthenticated: state.isAuthenticated,
       }),
     }

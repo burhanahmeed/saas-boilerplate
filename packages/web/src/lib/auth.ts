@@ -6,4 +6,4 @@ export const auth = createAuthClient({
   baseURL: authUrl,
 });
 
-export const { signIn, signOut, signUp, useSession } = auth;
+export const { signIn, signOut, useSession } = auth;

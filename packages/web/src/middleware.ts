@@ -5,17 +5,17 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Public routes
-  const publicRoutes = ['/auth/login', '/auth/register', '/health'];
+  const publicRoutes = ['/auth/login', '/health'];
   const isPublicRoute = publicRoutes.some((route) => pathname.startsWith(route));
 
   if (isPublicRoute) {
     return NextResponse.next();
   }
 
-  // Protected routes - check for auth token
-  const token = request.cookies.get('auth-storage')?.value;
+  // Protected routes - check for BetterAuth session cookie
+  const sessionToken = request.cookies.get('better-auth.session_token')?.value;
 
-  if (!token && pathname.startsWith('/dashboard')) {
+  if (!sessionToken && pathname.startsWith('/dashboard')) {
     return NextResponse.redirect(new URL('/auth/login', request.url));
   }
 
